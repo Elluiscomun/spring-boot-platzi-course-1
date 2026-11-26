@@ -8,12 +8,12 @@ import org.mapstruct.Mapping;
 import com.movies.movies.domain.dto.MovieDto;
 import com.movies.movies.persistence.entity.MovieEntity;
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", uses = {GenreMapper.class})
 public interface MovieMapper {
 
     @Mapping(source = "titulo", target = "title")
     @Mapping(source = "duracion", target = "duration")
-    @Mapping(source = "genero", target = "genere")
+    @Mapping(source = "genero", target = "genere", qualifiedByName = "stringToGenre")
     @Mapping(source = "fechaEstreno", target = "releaseDate")
     @Mapping(source = "clasificacion", target = "rating")
     MovieDto toDTO(MovieEntity movieEntity);
