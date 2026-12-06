@@ -1,8 +1,8 @@
 package com.movies.movies.persistence.mapper;
 
-import com.movies.movies.domain.Genre;
+import org.mapstruct.Named;
 
-import jakarta.inject.Named;
+import com.movies.movies.domain.Genre;
 
 public class GenreMapper {
 

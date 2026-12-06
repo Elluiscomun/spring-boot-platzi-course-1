@@ -7,6 +7,7 @@ import org.springframework.stereotype.Repository;
 import com.movies.movies.domain.dto.MovieDto;
 import com.movies.movies.domain.repository.MovieRepository;
 import com.movies.movies.persistence.crud.CrudMovieEntity;
+import com.movies.movies.persistence.entity.MovieEntity;
 import com.movies.movies.persistence.mapper.MovieMapper;
 
 @Repository
@@ -22,6 +23,19 @@ public class MovieEntityRepository implements MovieRepository {
     @Override
     public List<MovieDto> getAll() {
         return movieMapper.toDTO(this.crudMovieEntity.findAll());
+    }
+
+    @Override
+    public MovieDto getById(long id) {
+        MovieEntity movieEntity = this.crudMovieEntity.findById(id).orElse(null);
+        return  this.movieMapper.toDTO(movieEntity);
+    }
+
+    @Override
+    public MovieDto save(MovieDto movieDto) {
+        MovieEntity movieEntity = this.movieMapper.toEntity(movieDto);
+        movieEntity.setEstado("D");
+        return this.movieMapper.toDTO(this.crudMovieEntity.save(movieEntity));
     }
 
 }
