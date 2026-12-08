@@ -20,6 +20,7 @@ import com.movies.movies.domain.service.AIService;
 import com.movies.movies.domain.service.MovieService;
 
 import dev.langchain4j.service.spring.AiService;
+import jakarta.validation.Valid;
 
 @RestController 
 @RequestMapping("/movies")
@@ -57,7 +58,7 @@ public class MovieController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<MovieDto> update(@PathVariable long id, @RequestBody UpdateMovieDto updateMovieDto){
+    public ResponseEntity<MovieDto> update(@PathVariable long id, @RequestBody @Valid UpdateMovieDto updateMovieDto){
         return ResponseEntity.ok(this.movieService.update(id, updateMovieDto));
     }
 

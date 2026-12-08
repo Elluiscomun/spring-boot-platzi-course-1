@@ -7,6 +7,7 @@ import org.springframework.stereotype.Repository;
 
 import com.movies.movies.domain.dto.MovieDto;
 import com.movies.movies.domain.dto.UpdateMovieDto;
+import com.movies.movies.domain.exception.MovieAlreadyExistsException;
 import com.movies.movies.domain.repository.MovieRepository;
 import com.movies.movies.persistence.crud.CrudMovieEntity;
 import com.movies.movies.persistence.entity.MovieEntity;
@@ -35,8 +36,13 @@ public class MovieEntityRepository implements MovieRepository {
 
     @Override
     public MovieDto save(MovieDto movieDto) {
+        if(this.crudMovieEntity.findFirstByTitulo(movieDto.title()) != null) {
+            throw new MovieAlreadyExistsException(movieDto.title());
+        }
+
         MovieEntity movieEntity = this.movieMapper.toEntity(movieDto);
         movieEntity.setEstado("D");
+        
         return this.movieMapper.toDTO(this.crudMovieEntity.save(movieEntity));
     }
 
