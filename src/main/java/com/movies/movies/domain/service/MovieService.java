@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.movies.movies.domain.dto.MovieDto;
+import com.movies.movies.domain.dto.UpdateMovieDto;
 import com.movies.movies.domain.repository.MovieRepository;
 
 @Service 
@@ -25,5 +26,9 @@ public class MovieService {
 
     public MovieDto add(MovieDto movieDto){
         return this.movieRepository.save(movieDto);
+    }
+
+    public MovieDto update(long id, UpdateMovieDto updateMovieDto){
+        return this.movieRepository.update(id, updateMovieDto);
     }
 }

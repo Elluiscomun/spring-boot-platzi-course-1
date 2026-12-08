@@ -5,8 +5,10 @@ import java.util.List;
 import org.mapstruct.InheritInverseConfiguration;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 import com.movies.movies.domain.dto.MovieDto;
+import com.movies.movies.domain.dto.UpdateMovieDto;
 import com.movies.movies.persistence.entity.MovieEntity;
 
 @Mapper(componentModel = "spring", uses = {GenreMapper.class})
@@ -23,4 +25,9 @@ public interface MovieMapper {
     @InheritInverseConfiguration 
     @Mapping(source = "genre", target = "genero", qualifiedByName = "genreToString")
     MovieEntity toEntity(MovieDto dto);
+
+    @Mapping(target = "titulo", source = "title")
+    @Mapping(target = "fechaEstreno", source = "releaseDate")
+    @Mapping(target = "clasificacion", source = "rating")
+    void updateMovieEntityFromDTO(UpdateMovieDto updateMovieDto,@MappingTarget MovieEntity movieEntity);
 }

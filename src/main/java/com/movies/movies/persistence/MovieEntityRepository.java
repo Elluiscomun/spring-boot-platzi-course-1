@@ -1,10 +1,12 @@
 package com.movies.movies.persistence;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 import org.springframework.stereotype.Repository;
 
 import com.movies.movies.domain.dto.MovieDto;
+import com.movies.movies.domain.dto.UpdateMovieDto;
 import com.movies.movies.domain.repository.MovieRepository;
 import com.movies.movies.persistence.crud.CrudMovieEntity;
 import com.movies.movies.persistence.entity.MovieEntity;
@@ -36,6 +38,16 @@ public class MovieEntityRepository implements MovieRepository {
         MovieEntity movieEntity = this.movieMapper.toEntity(movieDto);
         movieEntity.setEstado("D");
         return this.movieMapper.toDTO(this.crudMovieEntity.save(movieEntity));
+    }
+
+    @Override 
+    public MovieDto update(long id, UpdateMovieDto updateMovieDto){
+        MovieEntity movieEntity = this.crudMovieEntity.findById(id).orElse(null);
+        if(movieEntity == null) return null;
+
+        this.movieMapper.updateMovieEntityFromDTO(updateMovieDto, movieEntity);
+
+        return  this.movieMapper.toDTO(this.crudMovieEntity.save(movieEntity));
     }
 
 }
