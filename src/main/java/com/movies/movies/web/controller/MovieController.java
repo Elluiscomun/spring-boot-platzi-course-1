@@ -20,10 +20,16 @@ import com.movies.movies.domain.service.AIService;
 import com.movies.movies.domain.service.MovieService;
 
 import dev.langchain4j.service.spring.AiService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 @RestController 
 @RequestMapping("/movies")
+@Tag(name = "Movies", description = "Operations about movies")
 public class MovieController {
     private final MovieService movieService;
     private final AIService aiService;
@@ -39,7 +45,15 @@ public class MovieController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<MovieDto> getById(@PathVariable long id){
+    @Operation(
+        summary = "Get a movie by id",
+        description = "Return the movie that match with the id",
+        responses = {
+            @ApiResponse(responseCode = "200", description = "Movie found"),
+            @ApiResponse(responseCode = "400", description = "Movie not found", content = @Content)
+        }
+    )
+    public ResponseEntity<MovieDto> getById(@Parameter(description = "Id of movie for get", example = "9") @PathVariable long id){
         MovieDto movieDto = this.movieService.getById(id);
         if(movieDto == null){
             return ResponseEntity.notFound().build();
